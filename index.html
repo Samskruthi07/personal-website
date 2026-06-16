@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samskruthi S | Portfolio</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul a:hover {
+            color: #2563eb;
+        }
+
+        /* --- Layout Containers --- */
+        section {
+            padding: 5rem 2rem 3rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: #1e293b;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: #2563eb;
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            min-height: 85vh;
+            padding-top: 7rem;
+        }
+
+        .hero-text {
+            flex: 12;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 span {
+            color: #2563eb;
+        }
+
+        .hero-text h2 {
+            font-size: 1.3rem;
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-placeholder {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+            border: 5px solid white;
+        }
+
+        /* --- Info & Contact Section --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h3, .contact-card h3 {
+            color: #1e293b;
+            margin-bottom: 1.25rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card ul li {
+            margin-bottom: 0.75rem;
+            color: #475569;
+        }
+
+        .info-card ul li strong {
+            color: #1e293b;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-links p {
+            color: #475569;
+        }
+
+        .contact-links a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skills-category {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .skills-category h3 {
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            border-left: 4px solid #2563eb;
+            padding-left: 0.75rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .tag {
+            background-color: #eff6ff;
+            color: #1e40af;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- Achievements / Education Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #10b981;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* --- Hobbies / Blog Section --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .blog-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 2rem 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hobby-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .blog-card h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .blog-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 6rem;
+            }
+            nav ul {
+                display: none;
+            }
+            .info-grid, .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">Samskruthi S.</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-text">
+            <h1>Hi, I'm <span>Samskruthi S.</span></h1>
+            <h2>1st Year Engineering Student | Electronics & Communication (VLSI)</h2>
+            <p>Welcome to my personal academic portfolio. I am an engineering undergraduate focused on hardware systems and electronics engineering design, paired with a passion for digital media production and design.</p>
+        </div>
+        <div class="hero-image">
+            <div class="profile-placeholder">SS</div>
+        </div>
+    </section>
+
+    <!-- Personal Information & Contact Details -->
+    <section id="about">
+        <h2 class="section-title">Personal Information</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Profile Details</h3>
+                <ul>
+                    <li><strong>Date of Birth:</strong> 06-09-2007</li>
+                    <li><strong>Location:</strong> Bangalore, Karnataka, India</li>
+                    <li><strong>Languages Spoken:</strong> English, Kannada, Hindi, German</li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>Contact Details</h3>
+                <div class="contact-links">
+                    <p>📧 <strong>Email:</strong> <br><a href="mailto:samushailaja@gmail.com">samushailaja@gmail.com</a></p>
+                    <p>📱 <strong>Phone:</strong> <br><a href="tel:+919611506697">+91 9611506697</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Skills & Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skills-category">
+                <h3>Technical & Creative Skills</h3>
+                <div class="tags">
+                    <span class="tag">Video Editing</span>
+                    <span class="tag">Audio Editing</span>
+                    <span class="tag">Digital Content Creation</span>
+                    <span class="tag">Media Post-Production</span>
+                </div>
+            </div>
+            <div class="skills-category">
+                <h3>Interpersonal Skills</h3>
+                <div class="tags">
+                    <span class="tag">Effective Communication</span>
+                    <span class="tag">Teamwork & Collaboration</span>
+                    <span class="tag">Analytical Problem Solving</span>
+                    <span class="tag">Active Learning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline Section -->
+    <section id="education">
+        <h2 class="section-title">Education & Academic Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Present (1st Year Undergraduate)</div>
+                <h3>Bangalore Institute of Technology</h3>
+                <p>Pursuing a Bachelor of Engineering (B.E.) in Electronics and Communication Engineering with a core specialization track in Very Large Scale Integration (VLSI) systems design.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Completed 2023</div>
+                <h3>The New Cambridge High School</h3>
+                <p>Successfully completed secondary schooling and high school curriculum modules, building a foundational background in mathematics and structural sciences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Section: Hobbies & Interests -->
+    <section id="hobbies">
+        <h2 class="section-title">Hobbies & Personal Interests</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="hobby-icon">📷</div>
+                <h3>Photography</h3>
+                <p>Capturing visual environments, lighting architecture, and tracking digital perspectives behind the lens.</p>
+            </div>
+            <div class="blog-card">
+                <div class="hobby-icon">💃</div>
+                <h3>Dancing</h3>
+                <p>Engaging in classical or modern performance configurations to maintain rhythm, coordination, and physical creative expression.</p>
+            </div>
+            <div class="blog-card">
+                <div class="hobby-icon">📚</div>
+                <h3>Reading</h3>
+                <p>Exploring written literature tracks to systematically expand mental vocabularies and creative conceptualization capacities.</p>
+            </div>
+            <div class="blog-card">
+                <div class="hobby-icon">✈️</div>
+                <h3>Travelling</h3>
+                <p>Exploring distinct regional territories, cultures, geographical landmarks, and social structures.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Samskruthi S. Built for Essentials of Information Technology Portfolio Assignment.</p>
+    </footer>
+
+</body>
+</html>
